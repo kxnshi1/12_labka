@@ -55,6 +55,8 @@ jobs:
           cache: npm
           cache-dependency-path: agromarket-react/package-lock.json
       - run: npm ci
+      # ЛР12: компонентные тесты (Vitest + React Testing Library + MSW)
+      - run: npm run test:run
       - run: npm run build
         env:
           VITE_API_URL: https://example.invalid/api # для проверки сборки адрес не важен
