@@ -1,26 +1,54 @@
 import React from "react";
-function Header({ cartCount = 0 }) {
+import { useCart } from "../context/CartContext";
+
+function Header({ user = null, onNavigate = () => {} }) {
+  const { count } = useCart();
   return (
     <header className="site-header">
-      <a href="#catalog" className="logo">
+      <a href="#catalog" className="logo" onClick={() => onNavigate("catalog")}>
         АгроМаркет <span>🌾</span>
       </a>
       <nav aria-label="Основная навигация">
         <ul className="nav-links">
           <li>
-            <a href="#catalog">Каталог</a>
+            <a href="#catalog" onClick={() => onNavigate("catalog")}>
+              Каталог
+            </a>
           </li>
           <li>
-            <a href="#delivery">Доставка</a>
+            <a href="#delivery" onClick={() => onNavigate("catalog")}>
+              Доставка
+            </a>
           </li>
           <li>
-            <a href="#contact">Контакты</a>
+            <a href="#contact" onClick={() => onNavigate("catalog")}>
+              Контакты
+            </a>
           </li>
+          {user && (
+            <li>
+              <button type="button" onClick={() => onNavigate("orders")}>
+                Мои заказы
+              </button>
+            </li>
+          )}
+          {user?.role === "admin" && (
+            <li>
+              <button type="button" onClick={() => onNavigate("incoming")}>
+                Заказы на товары
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
-      <div className="cart" aria-label={`Товаров в корзине: ${cartCount}`}>
-        Корзина: {cartCount} 🛒
-      </div>
+      <button
+        type="button"
+        className="cart"
+        aria-label={`Товаров в корзине: ${count}`}
+        onClick={() => onNavigate("cart")}
+      >
+        Корзина: {count} 🛒
+      </button>
     </header>
   );
 }

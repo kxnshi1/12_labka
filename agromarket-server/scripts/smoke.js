@@ -46,6 +46,20 @@ check("каталог отдаёт непустой список", async () => {
   assert(Array.isArray(list) && list.length > 0, "список пуст");
 });
 
+check("ЛР13: у товаров есть поле stock (миграция применена)", async () => {
+  const list = await (await fetch(`${API_URL}/products`)).json();
+  assert(list.length > 0 && "stock" in list[0], "в ответе /products нет поля stock");
+});
+
+check("ЛР13: заказ без токена — 401", async () => {
+  const res = await fetch(`${API_URL}/shop-orders`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items: [{ productId: 1, quantity: 1 }], address: "smoke" }),
+  });
+  assert(res.status === 401, `ожидали 401, получили ${res.status}`);
+});
+
 check("без токена товар не создать (401)", async () => {
   const res = await fetch(`${API_URL}/products`, {
     method: "POST",

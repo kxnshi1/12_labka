@@ -1,5 +1,8 @@
 import React from "react";
-function ProductCard({ product, onAdd, featured }) {
+import AddToCartButton from "./AddToCartButton";
+import StockEditor from "./StockEditor";
+
+function ProductCard({ product, featured, isAdmin = false, onStockSaved }) {
   return (
     <article
       className={featured ? "card card--featured" : "card"}
@@ -11,9 +14,8 @@ function ProductCard({ product, onAdd, featured }) {
       <p className="price">
         {product.price.toLocaleString("ru-RU")} тг / {product.unit}
       </p>
-      <button type="button" onClick={onAdd}>
-        В корзину
-      </button>
+      <AddToCartButton product={product} />
+      {isAdmin && <StockEditor product={product} onSaved={onStockSaved} />}
     </article>
   );
 }

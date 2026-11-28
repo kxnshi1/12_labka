@@ -6,7 +6,7 @@ export async function apiFetch(path, options = {}) {
   if (options.body) headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);
   const res = await fetch(API_URL + path, { ...options, headers });
-  const data = res.status === 204 ? null : await res.json();
+  const data = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) {
     if (
       res.status === 401 &&
@@ -17,7 +17,10 @@ export async function apiFetch(path, options = {}) {
       localStorage.removeItem("user");
       window.dispatchEvent(new Event("auth-expired"));
     }
-    throw new Error(data?.error || "Ошибка запроса");
+    const error = new Error(data?.error || "Ошибка запроса");
+    error.status = res.status; // 409 «не хватает товара» обрабатывается по статусу
+    error.details = data?.details ?? []; // что именно не так (ЛР13)
+    throw error;
   }
   return data;
 }

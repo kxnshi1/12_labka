@@ -7,6 +7,7 @@ import { logger } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import productsRouter from "./routes/products.js";
 import ordersRouter from "./routes/orders.js";
+import shopOrdersRouter from "./routes/shopOrders.js";
 import categoriesRouter from "./routes/categories.js";
 const app = express();
 
@@ -51,11 +52,12 @@ app.get("/api/health", async (req, res) => {
   }
 });
 app.get("/api/about", (req, res) =>
-  res.json({ name: "АгроМаркет", version: "1.0", author: "Студент 2 курса" }),
+  res.json({ name: "АгроМаркет", version: "1.1", author: "Студент 2 курса" }),
 );
 app.use("/api/auth", authRouter);
 app.use("/api/products", productsRouter);
-app.use("/api/orders", ordersRouter);
+app.use("/api/orders", ordersRouter); // оптовые заявки с формы (ЛР7)
+app.use("/api/shop-orders", shopOrdersRouter); // заказы корзины (ЛР13)
 app.use("/api/categories", categoriesRouter);
 app.use((req, res) =>
   res

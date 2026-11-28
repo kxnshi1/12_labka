@@ -77,3 +77,23 @@
 | React `npm run build` | успешно |
 
 Логи — в [docs/results/lab9](../docs/results/lab9).
+
+## Заказы (v1.1.0, ЛР13)
+
+Таблица `orders` в проекте занята оптовыми заявками с формы, поэтому заказы корзины хранятся в `shop_orders` / `shop_order_items`, а API — на `/api/shop-orders`. Роли «фермер» нет: продавец — `admin`.
+
+- `POST /api/shop-orders` — оформить заказ (одна транзакция, `SELECT … FOR UPDATE`, 409 со списком при нехватке товара, сумма считается по ценам из базы)
+- `GET /api/shop-orders/my` — мои заказы; `GET /api/shop-orders/incoming` — все позиции заказов (admin); `POST /api/shop-orders/:id/cancel` — отмена, остатки возвращаются
+- `products.stock` — остаток; задаётся при создании/изменении товара (`POST`/`PUT /api/products`), по умолчанию 0
+- Миграция: `db/migrations/013_orders.sql`. Применить к конкретной базе: `npm run db:migrate-sql -- db/migrations/013_orders.sql` (скрипт печатает хост базы). `npm run db:migrate` применяет все файлы из `db/migrations`
+- `db/seed_stock.sql` — остатки для базы разработки (**не для продакшена**)
+- Тесты: `tests/shopOrders.test.js` (откат, цена из базы, права, гонка, отмена, остатки)
+
+## Лабораторная 13 — ответы
+
+- Что показал тест гонки без `FOR UPDATE` (статусы, ошибка) и почему: …
+- Почему цена хранится в `shop_order_items`, а не берётся из `products`: …
+- Почему миграция применена до деплоя кода: …
+- Фича для итогового проекта и ссылка на issue: …
+- Использовал(а) ли ИИ и для чего: …
+

@@ -308,3 +308,15 @@ Expected — ожидаемый результат теста, Received — фа
 [Описание ЛР7 и API](docs/LAB7.md). Архив не содержит node_modules, .env, .env.test или реальных токенов. Файлы .env.example, .env.test.example и публичный .env.development включены. В Postman пароль администратора задаётся локально.
 
 Документация инструментов: [Vitest coverage](https://vitest.dev/config/coverage), [fileParallelism](https://vitest.dev/config/fileparallelism), [setup-node](https://github.com/actions/setup-node), [PGlite Socket](https://github.com/electric-sql/pglite/tree/main/packages/pglite-socket).
+
+## Что сделано в ЛР13 (заказы: от задачи до продакшена)
+
+Подробный пошаговый план и ручные шаги (issue, Neon, релиз) — [docs/LAB13.md](docs/LAB13.md).
+
+- **БД:** миграция `agromarket-server/db/migrations/013_orders.sql` — `products.stock`, `shop_orders`, `shop_order_items` (повторяемая, обратно совместимая).
+- **API:** `/api/shop-orders` — оформление заказа в одной транзакции с `FOR UPDATE`, отмена с возвратом остатков, «мои заказы», «заказы на товары» (admin).
+- **React:** `CartContext` (+ localStorage), `AddToCartButton`, `CartPage`, `OrdersPage`, `IncomingOrdersPage`, админ-редактор остатка.
+- **Тесты:** серверные (откат, права, гонка), компонентные с MSW, E2E `e2e/order.spec.js` + `@smoke` «корзина открывается».
+- **Отличия от текста лабы:** таблица `orders` уже занята заявками → `shop_orders`; ролей `farmer` нет → продавец `admin`; нет zod и React Router → ручная валидация и переключение экранов состоянием.
+
+

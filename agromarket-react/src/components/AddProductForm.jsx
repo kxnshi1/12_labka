@@ -10,6 +10,7 @@ export default function AddProductForm({ onAdded }) {
     setBusy(true);
     const data = Object.fromEntries(new FormData(form));
     data.price = Number(data.price);
+    data.stock = Number(data.stock);
     try {
       const product = await apiFetch("/products", {
         method: "POST",
@@ -34,6 +35,10 @@ export default function AddProductForm({ onAdded }) {
         <label>
           Цена, тг
           <input name="price" type="number" min="0" step="1" required />
+        </label>
+        <label>
+          Остаток, шт
+          <input name="stock" type="number" min="0" step="1" defaultValue="0" required />
         </label>
         <label>
           Категория

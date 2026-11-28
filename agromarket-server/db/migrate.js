@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { readdirSync, readFileSync } from "node:fs";
 import bcrypt from "bcryptjs";
 import { pool } from "./pool.js";
 
@@ -43,6 +44,17 @@ const statements = [
 async function migrate() {
   for (const sql of statements) {
     await pool.query(sql);
+  }
+
+  // Нумерованные миграции из db/migrations (013_orders.sql, ...) — по порядку.
+  // Каждый файл повторяемый (IF NOT EXISTS), поэтому запуск без ошибок и второй раз
+  const dir = new URL("./migrations/", import.meta.url);
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
+  for (const f of files) {
+    await pool.query(readFileSync(new URL(f, dir), "utf8"));
+    console.log(`Применена миграция ${f}`);
   }
 
   // Администратор: создаём, только если заданы данные и его ещё нет

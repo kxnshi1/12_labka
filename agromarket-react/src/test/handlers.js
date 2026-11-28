@@ -10,6 +10,7 @@ export const products = [
     price: 4500,
     unit: "кг",
     image: "/images/honey.svg",
+    stock: 5,
   },
   {
     id: 2,
@@ -18,6 +19,7 @@ export const products = [
     price: 550,
     unit: "кг",
     image: "/images/potato.svg",
+    stock: 3,
   },
 ];
 

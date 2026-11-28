@@ -46,4 +46,10 @@ test.describe("каталог", () => {
       .click({ timeout: 70_000 });
     await expect(page.getByLabel("Товаров в корзине: 1")).toBeVisible();
   });
+
+  test("@smoke корзина открывается", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /товаров в корзине/i }).click();
+    await expect(page.getByRole("heading", { name: "Корзина" })).toBeVisible();
+  });
 });
