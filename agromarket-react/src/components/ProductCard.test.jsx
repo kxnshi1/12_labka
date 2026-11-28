@@ -41,12 +41,11 @@ describe("ProductCard", () => {
     expect(screen.getByText("Товар недели")).toBeInTheDocument();
   });
 
-  test("кнопка «В корзину» вызывает onAdd", async () => {
+  test("кнопка «В корзину» кладёт товар в корзину (ЛР13: корзина — контекст)", async () => {
     const user = userEvent.setup();
-    const onAdd = vi.fn();
-    renderWithProviders(<ProductCard product={honey} onAdd={onAdd} />);
+    renderWithProviders(<ProductCard product={honey} />);
 
     await user.click(screen.getByRole("button", { name: /в корзину/i }));
-    expect(onAdd).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/в корзине: 1/i)).toBeInTheDocument();
   });
 });

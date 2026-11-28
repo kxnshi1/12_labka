@@ -21,3 +21,26 @@ export async function getAdminToken() {
   return res.body.token;
 }
 export const bearer = (token) => `Bearer ${token}`;
+
+// --- ЛР13: помощники для тестов заказов ---
+// Покупатель: токен + данные пользователя (id нужен, чтобы считать его заказы в базе)
+export async function registerBuyer(name = "Покупатель") {
+  const res = await request(app)
+    .post("/api/auth/register")
+    .send({ name, email: uniqueEmail("buyer"), password: "Test12345!" })
+    .expect(201);
+  return { token: res.body.token, user: res.body.user };
+}
+// Свой товар на каждый тест: не зависим от остатков сида и других тестов
+export async function createProduct(adminToken, { stock, price = 3500, name } = {}) {
+  const res = await request(app)
+    .post("/api/products")
+    .set("Authorization", bearer(adminToken))
+    .send({ name: name ?? `Тест ${randomUUID().slice(0, 8)}`, price, unit: "шт.", stock })
+    .expect(201);
+  return res.body;
+}
+export async function stockOf(id) {
+  const res = await request(app).get(`/api/products/${id}`).expect(200);
+  return res.body.stock;
+}

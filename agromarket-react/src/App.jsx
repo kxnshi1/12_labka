@@ -7,14 +7,29 @@ import ContactForm from "./components/ContactForm";
 import { API_URL, apiFetch } from "./api";
 import LoginForm from "./components/LoginForm";
 import AddProductForm from "./components/AddProductForm";
+import CartPage from "./pages/CartPage";
+import OrdersPage from "./pages/OrdersPage";
+import IncomingOrdersPage from "./pages/IncomingOrdersPage";
 
 function App() {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
   const [revision, setRevision] = useState(0);
+  // В проекте нет React Router: экран выбирается состоянием.
+  // catalog | cart | orders | incoming
+  const [view, setView] = useState("catalog");
+  const [createdId, setCreatedId] = useState(null);
+  function navigate(next) {
+    if (next !== "orders") setCreatedId(null);
+    if (next === "catalog") setRevision((v) => v + 1); // свежие остатки после покупок
+    setView(next);
+  }
   useEffect(() => {
     let active = true;
-    const expired = () => setUser(null);
+    const expired = () => {
+      setUser(null);
+      setView("catalog");
+    };
     window.addEventListener("auth-expired", expired);
     if (localStorage.getItem("token"))
       apiFetch("/auth/me")
@@ -42,10 +57,10 @@ function App() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     setUser(null);
+    setView("catalog");
   }
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
-  const [cartCount, setCartCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [slow, setSlow] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -87,13 +102,9 @@ function App() {
     };
   }, [search, revision]);
 
-  function handleAddToCart() {
-    setCartCount((count) => count + 1);
-  }
-
   return (
     <>
-      <Header cartCount={cartCount} />
+      <Header user={user} onNavigate={navigate} />
       <main className="page">
         <div style={{ gridColumn: "1 / -1" }}>
           {checking ? (
@@ -109,6 +120,33 @@ function App() {
             <LoginForm onLogin={login} />
           )}
         </div>
+        {view === "cart" && (
+          <div style={{ gridColumn: "1 / -1" }}>
+            <CartPage
+              user={user}
+              onNavigate={navigate}
+              onCreated={(id) => {
+                setCreatedId(id);
+                setRevision((v) => v + 1);
+                setView("orders");
+              }}
+            />
+          </div>
+        )}
+        {view === "orders" && user && (
+          <div style={{ gridColumn: "1 / -1" }}>
+            <OrdersPage createdId={createdId} />
+          </div>
+        )}
+        {view === "incoming" && user?.role === "admin" && (
+          <div style={{ gridColumn: "1 / -1" }}>
+            <IncomingOrdersPage />
+          </div>
+        )}
+        {view === "orders" && !user && (
+          <p style={{ gridColumn: "1 / -1" }}>Войдите, чтобы увидеть заказы.</p>
+        )}
+        {view === "catalog" && (<>
         <section id="catalog" className="catalog">
           <div className="catalog-toolbar">
             <div>
@@ -139,8 +177,9 @@ function App() {
               <ProductCard
                 key={product.id}
                 product={product}
-                onAdd={handleAddToCart}
                 featured={product.id === 1}
+                isAdmin={user?.role === "admin"}
+                onStockSaved={() => setRevision((v) => v + 1)}
               />
             ))}
           </div>
@@ -178,6 +217,7 @@ function App() {
         </aside>
 
         <ContactForm />
+        </>)}
       </main>
       <Footer />
     </>

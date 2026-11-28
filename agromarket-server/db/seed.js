@@ -49,7 +49,7 @@ try {
     await client.query(schema);
     for (const p of products)
       await client.query(
-        "INSERT INTO products(name,category,price,unit,image) VALUES($1,$2,$3,$4,$5)",
+        "INSERT INTO products(name,category,price,unit,image,stock) VALUES($1,$2,$3,$4,$5,20)",
         [
           p.name,
           p.category ?? null,

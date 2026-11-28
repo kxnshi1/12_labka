@@ -155,3 +155,40 @@ describe("App — права доступа в интерфейсе", () => {
     ).not.toBeInTheDocument();
   });
 });
+
+describe("App — корзина и заказы (ЛР13)", () => {
+  test("счётчик корзины ведёт на страницу корзины с выбранным товаром", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<App />);
+    await screen.findByText("Мёд алтайский");
+    await user.click(screen.getAllByRole("button", { name: /в корзину/i })[0]);
+    await user.click(screen.getByRole("button", { name: "Товаров в корзине: 1" }));
+    expect(screen.getByRole("heading", { name: "Корзина" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "Мёд алтайский" })).toBeInTheDocument();
+  });
+
+  test("«Мои заказы» и «Заказы на товары» видны по ролям", async () => {
+    localStorage.setItem("token", "test-token");
+    renderWithProviders(<App />); // /auth/me → admin
+    expect(await screen.findByRole("button", { name: "Мои заказы" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Заказы на товары" })).toBeInTheDocument();
+  });
+
+  test("гость не видит «Мои заказы»", async () => {
+    renderWithProviders(<App />);
+    await screen.findByRole("region", { name: "Вход" });
+    expect(screen.queryByRole("button", { name: "Мои заказы" })).not.toBeInTheDocument();
+  });
+
+  test("обычный покупатель не видит «Заказы на товары»", async () => {
+    localStorage.setItem("token", "test-token");
+    server.use(
+      http.get("*/api/auth/me", () =>
+        HttpResponse.json({ id: 8, name: "Покупатель", email: "u@agro.kz", role: "user" }),
+      ),
+    );
+    renderWithProviders(<App />);
+    expect(await screen.findByRole("button", { name: "Мои заказы" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Заказы на товары" })).not.toBeInTheDocument();
+  });
+});
