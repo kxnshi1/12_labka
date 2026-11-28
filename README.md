@@ -6,11 +6,14 @@
 Браузер → Vercel (React, dist/) → Render (Express, Frankfurt) → Neon (PostgreSQL, Frankfurt)
 ```
 
-## Ссылки (заполните после деплоя)
+## Ссылки
 
-- Сайт: https://agromarket-ЛОГИН.vercel.app
-- API: https://agromarket-api-ЛОГИН.onrender.com/api/health
-- Pull Request'ы: …
+Сайт: https://9labkaagromarket-kxnshi1.vercel.app
+API: https://agromarket-api-kxnshi1.onrender.com/api/health
+Pull Request'ы:
+- https://github.com/kxnshi1/9labka/pull/1 (test/frontend, влит)
+- https://github.com/kxnshi1/9labka/pull/3 (docs/lab12, влит)
+- https://github.com/kxnshi1/9labka/pull/2 (красный PR, закрыт без merge)
 
 ## Что сделано в ЛР12 (тестирование фронтенда)
 
@@ -27,7 +30,6 @@
 
 Всего 34 компонентных теста и 9 E2E-тестов. Тесты нашли и помогли исправить недоделки в `App.jsx` (не было индикатора загрузки, сбой сервера выглядел как «Ничего не найдено») и в доступности форм.
 
-Перед первым запуском выполните в `agromarket-react` команду `npm install` и закоммитьте обновлённый `package-lock.json` (иначе `npm ci` в CI упадёт).
 
 ## Что сделано в ЛР9
 
