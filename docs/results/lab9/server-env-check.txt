@@ -1,0 +1,7 @@
+$ npm start без CORS_ORIGIN и JWT_SECRET
+Не заданы переменные окружения: JWT_SECRET, CORS_ORIGIN
+код выхода: 1
+
+$ NODE_ENV=production, JWT_SECRET=123
+JWT_SECRET слишком короткий для продакшена (нужно от 32 символов)
+код выхода: 1

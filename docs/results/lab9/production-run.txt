@@ -1,0 +1,30 @@
+
+$ запуск в production на порту 10000 + smoke + SIGTERM
+АгроМаркет API: порт 10000, режим production
+GET /api/health -> 200 (23 мс)
+{"status":"ok","db":"ok","version":"3f9c2a1","time":"2026-11-28T12:08:52.326Z"}
+[{"name":"Без категории","count":8}]
+GET /api/categories -> 200 (3 мс)
+{"error":"Некорректные данные запроса"}
+GET /api/products/abc -> 400 (8 мс)
+GET /api/health -> 200 (6 мс)
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+GET /api/health -> 200 (2 мс)
+#1: HTTP 200, версия 3f9c2a1
+API работает: версия 3f9c2a1, база ok
+✓ каталог отдаёт непустой список
+GET /api/products -> 200 (10 мс)
+POST /api/products -> 401 (1 мс)
+✓ без токена товар не создать (401)
+GET /api/products -> 200 (1 мс)
+✓ CORS: фронтенд допущен
+GET /api/products/999999 -> 404 (14 мс)
+✓ несуществующий товар — 404
+GET /api/categories -> 200 (6 мс)
+GET /api/products -> 200 (2 мс)
+✓ категории: сумма count равна числу товаров
+Smoke-тест пройден
+smoke код: 0
+SIGTERM: завершаем работу...
+сервер завершился, код 0

@@ -1,0 +1,26 @@
+# Бонус: «инфраструктура как код» (Render Blueprint). Описывает сервис API файлом,
+# а не настройками «мышкой»: видно в Git, ревьюится в PR, воспроизводится заново.
+# Секреты (sync: false) в файл не попадают — их вводят в панели при создании Blueprint.
+services:
+  - type: web
+    name: agromarket-api-ЛОГИН
+    runtime: node
+    region: frankfurt
+    plan: free
+    rootDir: agromarket-server # проект — монорепозиторий
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off" # деплоем управляет GitHub Actions (deploy hook)
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
