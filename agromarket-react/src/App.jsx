@@ -48,6 +48,7 @@ function App() {
   const [cartCount, setCartCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [slow, setSlow] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,6 +59,7 @@ function App() {
     // Бесплатный сервер «засыпает» и просыпается до минуты. Если ответа нет
     // за 3 секунды — объясняем пользователю, что это не поломка
     setLoading(true);
+    setLoadError(false);
     const slowTimer = setTimeout(() => setSlow(true), 3000);
 
     fetch(`${API_URL}/products${query}`, { signal: controller.signal })
@@ -67,7 +69,10 @@ function App() {
       })
       .then(setProducts)
       .catch((error) => {
-        if (error.name !== "AbortError") setProducts([]);
+        if (error.name !== "AbortError") {
+          setProducts([]);
+          setLoadError(true);
+        }
       })
       .finally(() => {
         if (controller.signal.aborted) return;
@@ -140,12 +145,22 @@ function App() {
             ))}
           </div>
 
+          {loading && !slow && (
+            <p className="empty-state" role="status">
+              Загрузка товаров…
+            </p>
+          )}
           {loading && slow && (
             <p className="empty-state" role="status">
               Сервер просыпается, это может занять до минуты…
             </p>
           )}
-          {!loading && products.length === 0 && (
+          {!loading && loadError && (
+            <p className="empty-state" role="alert">
+              Не удалось загрузить товары. Попробуйте обновить страницу.
+            </p>
+          )}
+          {!loading && !loadError && products.length === 0 && (
             <p className="empty-state">
               Ничего не найдено. Попробуйте другой запрос.
             </p>

@@ -22,8 +22,8 @@ export default function LoginForm({ onLogin }) {
     }
   }
   return (
-    <section className="auth-panel">
-      <h2>{mode === "login" ? "Вход" : "Регистрация"}</h2>
+    <section className="auth-panel" aria-labelledby="auth-title">
+      <h2 id="auth-title">{mode === "login" ? "Вход" : "Регистрация"}</h2>
       <form onSubmit={submit} className="auth-form">
         {mode === "register" && (
           <label>

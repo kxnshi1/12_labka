@@ -1,4 +1,4 @@
-# АгроМаркет — лабораторная работа №9
+# АгроМаркет — лабораторные работы №9 и №12
 
 **«АгроМаркет» выходит в интернет: деплой fullstack-приложения.** PostgreSQL в Neon, Express на Render, React на Vercel, CD-конвейер в GitHub Actions, smoke-тесты и откат релиза. Проект — продолжение ЛР8 (тесты, CI, ревью); описание ЛР8 сохранено ниже, в разделе «ЛР8».
 
@@ -11,6 +11,23 @@
 - Сайт: https://agromarket-ЛОГИН.vercel.app
 - API: https://agromarket-api-ЛОГИН.onrender.com/api/health
 - Pull Request'ы: …
+
+## Что сделано в ЛР12 (тестирование фронтенда)
+
+Клиент `agromarket-react` получил свои тесты и свой CI. Подробности, таблица «пирамида тестов» и ответы на вопросы — в [agromarket-react/README.md](agromarket-react/README.md); что осталось сделать руками (PR, Vercel) — в [docs/LAB12.md](docs/LAB12.md).
+
+| Часть | Что сделано | Где |
+|---|---|---|
+| 1. Vitest + RTL | jsdom, jest-dom, общий `setup.js`, скрипты `test`, `test:run`, `e2e`, `e2e:smoke` | `vite.config.js`, `src/test/setup.js`, `package.json` |
+| 2. Компонентные тесты | `ProductCard`, `LoginForm`, `AddProductForm`, `ContactForm` | `src/components/*.test.jsx` |
+| 3. MSW | подмена API, состояния загрузки / пусто / 500, ответы 401, 429, 400, 403, 409 | `src/test/handlers.js`, `src/App.test.jsx` |
+| 4. Playwright | 9 E2E-тестов (2 smoke), вход и регистрация, сценарий админа, проверка цены -500 | `e2e/*.spec.js`, `playwright.config.js` |
+| 5. CI | шаг `npm run test:run` в job `frontend` | `.github/workflows/ci.yml` |
+| 6. README | таблица пирамиды тестов, ответы, деплой на Vercel | `agromarket-react/README.md`, `docs/LAB12.md` |
+
+Всего 34 компонентных теста и 9 E2E-тестов. Тесты нашли и помогли исправить недоделки в `App.jsx` (не было индикатора загрузки, сбой сервера выглядел как «Ничего не найдено») и в доступности форм.
+
+Перед первым запуском выполните в `agromarket-react` команду `npm install` и закоммитьте обновлённый `package-lock.json` (иначе `npm ci` в CI упадёт).
 
 ## Что сделано в ЛР9
 
@@ -289,4 +306,3 @@ Expected — ожидаемый результат теста, Received — фа
 [Описание ЛР7 и API](docs/LAB7.md). Архив не содержит node_modules, .env, .env.test или реальных токенов. Файлы .env.example, .env.test.example и публичный .env.development включены. В Postman пароль администратора задаётся локально.
 
 Документация инструментов: [Vitest coverage](https://vitest.dev/config/coverage), [fileParallelism](https://vitest.dev/config/fileparallelism), [setup-node](https://github.com/actions/setup-node), [PGlite Socket](https://github.com/electric-sql/pglite/tree/main/packages/pglite-socket).
-"# labka9" 

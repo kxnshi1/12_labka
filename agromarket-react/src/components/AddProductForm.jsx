@@ -24,8 +24,8 @@ export default function AddProductForm({ onAdded }) {
     }
   }
   return (
-    <section className="auth-panel">
-      <h2>Добавить товар</h2>
+    <section className="auth-panel" aria-labelledby="add-product-title">
+      <h2 id="add-product-title">Добавить товар</h2>
       <form onSubmit={submit} className="auth-form">
         <label>
           Название
