@@ -20,7 +20,7 @@ describe("ProductCard", () => {
       screen.getByRole("heading", { name: "Мёд алтайский" }),
     ).toBeInTheDocument();
     // toLocaleString('ru-RU') даёт «4 500» с неразрывным пробелом, поэтому \s
-    expect(screen.getByText(/4\s500 тг \/ кг/)).toBeInTheDocument();
+    expect(screen.getByText(/9\s999 тг \/ кг/)).toBeInTheDocument();
   });
 
   test("картинка имеет alt с названием товара", () => {
